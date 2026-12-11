@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { Logingcontext } from "../context/LogingContext";
+import { useNavigate } from "react-router";
 
 function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -9,14 +10,16 @@ function LoginPage() {
   const {loginData,setIsLoging} = useContext(Logingcontext)
 
   
-
-
+   const navigate = useNavigate()
+ 
   const handleLogin = (e) => {
     e.preventDefault();
     console.log("Login submitted");
     if(loginData.email === email && loginData.password === password){
        console.log("admin match")
        setIsLoging(true)
+      navigate('/')
+       
     }
   };
 
@@ -28,7 +31,7 @@ function LoginPage() {
         <div className="h-[100%]   text-white p-8 md:p-12 flex flex-col  relative overflow-hidden">
           <div className="relative z-10 mb-25">
             <h1 className="text-2xl font-bold">
-              ADMIN<span className="text-yellow-400">PANEL.</span>
+              LaLa<span className="text-yellow-400">PANEL.</span>
             </h1>
           </div>
 
@@ -73,10 +76,10 @@ function LoginPage() {
           <div className="max-w-md w-full mx-auto">
             <div className="mb-8">
               <p className="text-black   text-sm uppercase tracking-widest mb-3 font-bold">
-                Swagat Hai..
+                Swagat Hai.. <span className="text-white bg-black">LaLa</span>
               </p>
 
-              <h2 className="text-3xl font-bold text-black">Admin <span className="text-white border border-black bg-black rounded-[5px]">Login</span></h2>
+              <h2 className="text-3xl font-bold text-black">LaLa <span className="text-white border border-black bg-black rounded-[5px]">Login</span></h2>
 
               <p className="text-black mt-2 font-semibold">
                 Please enter your credentials to access your account.
