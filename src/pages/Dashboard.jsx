@@ -5,9 +5,7 @@ function Dashboard (){
 
 
      <div className="flex relative">
-     <Sidebar></Sidebar>
-
-     
+     {/* <Sidebar></Sidebar> */}
     </div>
 
     </>)

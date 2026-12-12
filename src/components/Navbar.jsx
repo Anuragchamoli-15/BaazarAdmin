@@ -1,6 +1,6 @@
 function Navbar(){
     return(<>
-    <div className="w-full h-[9vh] absolute top-0 right-0 bg-black text-white z-10">
+    <div className="w-full h-[9vh]     bg-black text-white   fixed">
         <div className="flex bg-black  p-3 ml-45 gap-3.5 ">
             
             <div className="flex gap-10 items-baseline ">

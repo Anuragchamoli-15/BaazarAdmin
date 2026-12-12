@@ -7,18 +7,20 @@ import {
   House,
   Headset,
 } from "lucide-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
+import { datacontext } from "../context/DataContext";
 
 function Sidebar() {
-  const [openBar, setOpenBar] = useState(false);
+  // const [openBar, setOpenBar] = useState(false);
+  const { setOpenBar, openBar } = useContext(datacontext);
   const handleBtn = () => {
     console.log("helo");
     setOpenBar(!openBar);
   };
   return (
     <div
-      className={` ${openBar ? "w-[12vw]" : "w-[5vw]"} transition-all duration-500 ease-in-out h-[100vh] bg-black text-white p-5 flex flex-col fixed justify-between`}
+      className={` ${openBar ? "w-[12vw]" : "w-[5vw]"} transition-all duration-500 ease-in-out h-[91vh] bg-black text-white p-5 flex flex-col justify-between fixed top-[9vh]`}
     >
       {/* top section */}
       <div>
@@ -31,7 +33,7 @@ function Sidebar() {
           </span>
 
           <div className="flex gap-1 items-center">
-            <Link to="/home" className="flex items-center gap-3 ">
+            <Link to="/" className="flex items-center gap-3 ">
               <House size={24} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -42,7 +44,7 @@ function Sidebar() {
             </Link>
           </div>
           <div className="flex gap-1 items-center">
-            <Link to="/home" className="flex items-center gap-3">
+            <Link to="/adding" className="flex items-center gap-3">
               <ShoppingCartPlus
                 size={24}
                 className="text-yellow-400 shrink-0"
@@ -56,7 +58,7 @@ function Sidebar() {
             </Link>
           </div>
           <div className="flex gap-1 items-center">
-            <Link to="/home" className="flex items-center gap-3">
+            <Link to="/customer" className="flex items-center gap-3">
               <CircleUserRound size={24} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -67,7 +69,7 @@ function Sidebar() {
             </Link>
           </div>
           <div className="flex gap-1 items-center">
-            <Link to="/home" className="flex items-center gap-3">
+            <Link to="/service" className="flex items-center gap-3">
               <Headset size={24} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -84,13 +86,15 @@ function Sidebar() {
 
       <div className="flex flex-col gap-5">
         <div className=" mt-4 mb-4 flex flex-col gap-2.5">
-
           <div className="flex gap-1 items-center">
             <Link to="/setting" className="flex items-center gap-3">
               <Settings size={20} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
-               ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}>Nahi hai</span> 
+               ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+              >
+                Nahi hai
+              </span>
             </Link>
           </div>
 
@@ -99,12 +103,12 @@ function Sidebar() {
               <LogOut size={20} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
-               ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}>
+               ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+              >
                 Dukan-Band
               </span>
             </Link>
           </div>
-
         </div>
 
         <div className=" flex items-center gap-5 ">
@@ -116,19 +120,14 @@ function Sidebar() {
             />
           </div>
 
-
-
-          <div className={`flex flex-col transition-all duration-300 ease-in-out
-            ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}>
+          <div
+            className={`flex flex-col transition-all duration-300 ease-in-out
+            ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+          >
             <span className={`leading-none whitespace-nowrap`}>LaLa</span>
             <span className={`leading-none whitespace-nowrap`}>Anurag</span>
           </div>
-
         </div>
-
-       
-        
-       
       </div>
     </div>
   );
