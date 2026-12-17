@@ -8,7 +8,7 @@ import {
   Headset,
 } from "lucide-react";
 import { useContext, useState } from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 import { datacontext } from "../context/DataContext";
 
 function Sidebar() {
@@ -32,19 +32,21 @@ function Sidebar() {
             </button>
           </span>
 
-          <div className="flex gap-1 items-center">
-            <Link to="/" className="flex items-center gap-3 ">
+          <div className={`flex gap-1 items-center`}>
+            <NavLink to="/" className="flex items-center gap-3 ">
               <House size={24} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
-               ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+               ${openBar ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}
+                  
+               `}
               >
                 Wapsi
               </span>
-            </Link>
+            </NavLink>
           </div>
           <div className="flex gap-1 items-center">
-            <Link to="/adding" className="flex items-center gap-3">
+            <NavLink to="/adding" className="flex items-center gap-3">
               <ShoppingCartPlus
                 size={24}
                 className="text-yellow-400 shrink-0"
@@ -55,10 +57,10 @@ function Sidebar() {
               >
                 Saman jodo
               </span>
-            </Link>
+            </NavLink>
           </div>
           <div className="flex gap-1 items-center">
-            <Link to="/customer" className="flex items-center gap-3">
+            <NavLink to="/customer" className="flex items-center gap-3">
               <CircleUserRound size={24} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -66,10 +68,10 @@ function Sidebar() {
               >
                 Grahak
               </span>
-            </Link>
+            </NavLink>
           </div>
           <div className="flex gap-1 items-center">
-            <Link to="/service" className="flex items-center gap-3">
+            <NavLink to="/service" className="flex items-center gap-3">
               <Headset size={24} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -77,7 +79,7 @@ function Sidebar() {
               >
                 Seva
               </span>{" "}
-            </Link>
+            </NavLink>
           </div>
         </div>
       </div>
@@ -87,7 +89,7 @@ function Sidebar() {
       <div className="flex flex-col gap-5">
         <div className=" mt-4 mb-4 flex flex-col gap-2.5">
           <div className="flex gap-1 items-center">
-            <Link to="/setting" className="flex items-center gap-3">
+            <NavLink to="/setting" className="flex items-center gap-3">
               <Settings size={20} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -95,11 +97,11 @@ function Sidebar() {
               >
                 Nahi hai
               </span>
-            </Link>
+            </NavLink>
           </div>
 
           <div className="flex gap-1 items-center">
-            <Link to="/login" className="flex items-center gap-3">
+            <NavLink to="/login" className="flex items-center gap-3">
               <LogOut size={20} className="text-yellow-400 shrink-0" />
               <span
                 className={`leading-none whitespace-nowrap transition-all duration-300 ease-in-out
@@ -107,7 +109,7 @@ function Sidebar() {
               >
                 Dukan-Band
               </span>
-            </Link>
+            </NavLink>
           </div>
         </div>
 

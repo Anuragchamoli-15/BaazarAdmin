@@ -12,15 +12,20 @@ import Home from "../pages/Home";
 const router =  createBrowserRouter ([
     {
         path: '/', element: <App/>, children:[
-            {index: true, element: <Home></Home>},
-            // {index: true, element: <Dashboard></Dashboard>},
-            {path: "/login" , element: <LoginPage></LoginPage>},
-            {path: '/adding', element: <Adding></Adding>},
-            {path: '/setting', element: <Setting></Setting>},
-            {path: '/service', element: <Service></Service>},
-            {path: '/customer', element: <Customer></Customer>},
+            {index: true, element: <LoginPage></LoginPage>},
         ]
+        
     },
+
+            {
+                path: '/deshboard', element: <Dashboard/>, children:[
+                {index: true, element: <Home></Home>},
+                {path: '/adding', element: <Adding></Adding>},
+                {path: '/setting', element: <Setting></Setting>},
+                {path: '/service', element: <Service></Service>},
+                {path: '/customer', element: <Customer></Customer>},
+            ]},
+        
 
   
 ])

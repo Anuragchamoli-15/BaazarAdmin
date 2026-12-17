@@ -4,7 +4,7 @@ export const  Logingcontext = createContext()
 
 function LogingProvider  ({children}){
 
-    const[isLoging , setIsLoging] = useState(true)
+    const[isLoging , setIsLoging] = useState(false)
     const [loginData, setLoginData] = useState({
         email: "anurag@gmail.com",
         password: "anurag"
